@@ -3,6 +3,7 @@ import QtQuick.Controls as Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "CalendarModel.js" as CalendarModel
@@ -190,10 +191,10 @@ Panel {
     + settingsCardGap + settingsCardWidth <= panel.screenW - panel.margin
   readonly property bool settingsCardOnLeft: panel.cardOrigin.x
     - settingsCardGap - settingsCardWidth >= panel.margin
-  readonly property color themeCalendarPrimary: Color.accent
-  readonly property color themeCalendarSecondary: root.colorKey(Color.urgent) !== root.colorKey(Color.accent)
-    ? Color.urgent
-    : (root.colorKey(Color.muted) !== root.colorKey(Color.accent) ? Color.muted : Color.foreground)
+  readonly property color themeCalendarPrimary: Commons.Color.accent
+  readonly property color themeCalendarSecondary: root.colorKey(Commons.Color.urgent) !== root.colorKey(Commons.Color.accent)
+    ? Commons.Color.urgent
+    : (root.colorKey(Commons.Color.muted) !== root.colorKey(Commons.Color.accent) ? Commons.Color.muted : Commons.Color.foreground)
 
   onSettingsOpenChanged: {
     if (root.settingsOpen) {
@@ -300,7 +301,7 @@ Panel {
 
   // Guarded so the widget renders before the bar is injected (the bar-widget
   // contract instantiates it bare).
-  readonly property color contentForeground: bar ? bar.foreground : Color.foreground
+  readonly property color contentForeground: bar ? bar.foreground : Commons.Color.foreground
   readonly property string contentFontFamily: bar ? bar.fontFamily : Style.font.family
 
   readonly property int cellWidth: Style.space(52)
@@ -673,7 +674,7 @@ Panel {
   function displayCalendarColor(event) {
     if (root.calendarColorMode === "theme")
       return root.themeCalendarColor(String((event && event.calendar) || ""))
-    return CalendarModel.calendarColor(event) || Color.accent
+    return CalendarModel.calendarColor(event) || Commons.Color.accent
   }
 
   function calendarColorForSlug(slug) {
@@ -684,7 +685,7 @@ Panel {
         if (color !== "") return color
       }
     }
-    return Color.accent
+    return Commons.Color.accent
   }
 
   function parseCalendarStatus(text) {
@@ -1472,7 +1473,7 @@ Panel {
                 anchors.baseline: heroDate.baseline
                 text: "󰃭"
                 color: heroMouse.containsMouse
-                  ? Style.hoverStateColor(root.contentForeground, Color.accent)
+                  ? Style.hoverStateColor(root.contentForeground, Commons.Color.accent)
                   : root.contentForeground
                 font.family: root.contentFontFamily
                 // Decorative, and deliberately outside the Style.font.*
@@ -1486,7 +1487,7 @@ Panel {
                 anchors.verticalCenter: parent.verticalCenter
                 text: Model.capitalizeDateNames(root.today.toLocaleDateString(root.labelLocale, I18n.t("clock.dayMonthFormat")), root.labelLocale, root.today)
                 color: heroMouse.containsMouse
-                  ? Style.hoverStateColor(root.contentForeground, Color.accent)
+                  ? Style.hoverStateColor(root.contentForeground, Commons.Color.accent)
                   : root.contentForeground
                 font.family: root.contentFontFamily
                 font.pixelSize: 52
@@ -1517,7 +1518,7 @@ Panel {
               anchors.right: parent.right
               iconText: "󰒓"
               tooltipText: root.settingsOpen ? strings.t("settings.close") : strings.t("settings.title")
-              foreground: root.settingsOpen ? Color.accent : root.contentForeground
+              foreground: root.settingsOpen ? Commons.Color.accent : root.contentForeground
               fontFamily: root.contentFontFamily
               focusable: true
               onClicked: root.toggleSettings()
@@ -1633,7 +1634,7 @@ Panel {
                   width: Math.round(parent.width * root.yearDone)
                   height: parent.height
                   radius: parent.radius
-                  color: Style.selectedStateColor(root.contentForeground, Color.accent)
+                  color: Style.selectedStateColor(root.contentForeground, Commons.Color.accent)
 
                   Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
                 }
@@ -1690,7 +1691,7 @@ Panel {
                   width: Math.round(parent.width * root.lifeDone)
                   height: parent.height
                   radius: parent.radius
-                  color: Style.selectedStateColor(root.contentForeground, Color.accent)
+                  color: Style.selectedStateColor(root.contentForeground, Commons.Color.accent)
 
                   Behavior on width { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
                 }
@@ -1752,14 +1753,14 @@ Panel {
                   height: Style.space(16)
                   radius: Style.cornerRadius
                   color: weekStartMouse.containsMouse
-                    ? Style.hoverFillFor(root.contentForeground, Color.accent)
+                    ? Style.hoverFillFor(root.contentForeground, Commons.Color.accent)
                     : "transparent"
 
                   Text {
                     anchors.centerIn: parent
                     text: I18n.t("clock.weekShort")
                     color: weekStartMouse.containsMouse
-                      ? Style.hoverStateColor(root.contentForeground, Color.accent)
+                      ? Style.hoverStateColor(root.contentForeground, Commons.Color.accent)
                       : Qt.darker(root.contentForeground, 1.9)
                     font.family: root.contentFontFamily
                     font.pixelSize: Style.font.caption
@@ -1841,11 +1842,11 @@ Panel {
                       // Today is outlined, not filled: a lit-up block shouts
                       // over a grid this quiet.
                       color: root.agendaDateKey === modelData.key
-                        ? Style.hoverFillFor(root.contentForeground, Color.accent)
+                        ? Style.hoverFillFor(root.contentForeground, Commons.Color.accent)
                         : "transparent"
                       border.width: (modelData.today || root.agendaDateKey === modelData.key)
                         ? Style.spacing.hairline : 0
-                      border.color: Style.normalBorderFor(root.contentForeground, Color.accent)
+                      border.color: Style.normalBorderFor(root.contentForeground, Commons.Color.accent)
 
                       Text {
                         anchors.centerIn: parent
@@ -1873,7 +1874,7 @@ Panel {
                             width: Style.space(5)
                             height: width
                             radius: width / 2
-                            color: modelData || Color.accent
+                            color: modelData || Commons.Color.accent
                           }
                         }
                       }
@@ -2039,7 +2040,7 @@ Panel {
                   tooltipText: root.calendarPushArmed
                     ? strings.t("message.s26")
                     : strings.t("message.s27")
-                  foreground: root.calendarPushArmed ? Color.accent : root.contentForeground
+                  foreground: root.calendarPushArmed ? Commons.Color.accent : root.contentForeground
                   fontFamily: root.contentFontFamily
                   enabled: !root.calendarPushing && !root.calendarPulling
                     && !root.calendarAutoPrefetching && !root.calendarScheduledRefreshing
@@ -2066,7 +2067,7 @@ Panel {
               height: setupChoices.implicitHeight + Style.space(12)
               radius: Style.cornerRadius
               color: Style.hoverFillFor(root.barForeground, root.barForeground)
-              borderSpec: Border.controlSpec("normal", root.barForeground, Color.accent)
+              borderSpec: Border.controlSpec("normal", root.barForeground, Commons.Color.accent)
 
               Column {
                 id: setupChoices
@@ -2190,7 +2191,7 @@ Panel {
               PanelActionButton {
                 iconText: "1"
                 tooltipText: strings.t("detail.s36")
-                foreground: root.eventMutationScope === "instance" ? Color.accent : root.contentForeground
+                foreground: root.eventMutationScope === "instance" ? Commons.Color.accent : root.contentForeground
                 fontFamily: root.contentFontFamily
                 bordered: true
                 focusable: true
@@ -2205,7 +2206,7 @@ Panel {
               Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: strings.t("editor.thisEvent")
-                color: root.eventMutationScope === "instance" ? Color.accent : Qt.darker(root.contentForeground, 1.5)
+                color: root.eventMutationScope === "instance" ? Commons.Color.accent : Qt.darker(root.contentForeground, 1.5)
                 font.family: root.contentFontFamily
                 font.pixelSize: Style.font.caption
               }
@@ -2213,7 +2214,7 @@ Panel {
               PanelActionButton {
                 iconText: "∞"
                 tooltipText: strings.t("detail.s37")
-                foreground: root.eventMutationScope === "series" ? Color.accent : root.contentForeground
+                foreground: root.eventMutationScope === "series" ? Commons.Color.accent : root.contentForeground
                 fontFamily: root.contentFontFamily
                 bordered: true
                 focusable: true
@@ -2228,7 +2229,7 @@ Panel {
               Text {
                 anchors.verticalCenter: parent.verticalCenter
                 text: strings.t("editor.wholeSeries")
-                color: root.eventMutationScope === "series" ? Color.accent : Qt.darker(root.contentForeground, 1.5)
+                color: root.eventMutationScope === "series" ? Commons.Color.accent : Qt.darker(root.contentForeground, 1.5)
                 font.family: root.contentFontFamily
                 font.pixelSize: Style.font.caption
               }
@@ -2257,7 +2258,7 @@ Panel {
                   tooltipText: modelData.value === "none"
                     ? (root.selectedAgendaEvent ? strings.t("detail.s38") : strings.t("detail.s39"))
                     : strings.t("dynamic.repeat").arg(modelData.label.toLowerCase())
-                  foreground: root.eventRepeatMode === modelData.value ? Color.accent : root.contentForeground
+                  foreground: root.eventRepeatMode === modelData.value ? Commons.Color.accent : root.contentForeground
                   fontFamily: root.contentFontFamily
                   bordered: true
                   focusable: true
@@ -2275,7 +2276,7 @@ Panel {
                 anchors.verticalCenter: parent.verticalCenter
                 text: root.eventRepeatLabel()
                 color: (!root.selectedAgendaEvent || root.eventMutationScope === "series")
-                  ? Color.accent : Qt.darker(root.contentForeground, 1.7)
+                  ? Commons.Color.accent : Qt.darker(root.contentForeground, 1.7)
                 font.family: root.contentFontFamily
                 font.pixelSize: Style.font.caption
               }
@@ -2330,7 +2331,7 @@ Panel {
                 id: eventAllDayButton
                 iconText: root.eventAllDayEditing ? "A" : "T"
                 tooltipText: root.eventAllDayEditing ? strings.t("detail.s40") : strings.t("detail.s41")
-                foreground: root.eventAllDayEditing ? Color.accent : root.contentForeground
+                foreground: root.eventAllDayEditing ? Commons.Color.accent : root.contentForeground
                 fontFamily: root.contentFontFamily
                 fontSize: Style.font.caption
                 bordered: true
@@ -2403,8 +2404,8 @@ Panel {
                 visible: !!root.selectedAgendaEvent
                 iconText: "󰆴"
                 tooltipText: root.deleteTooltipText()
-                foreground: root.calendarDeleteArmed ? Color.urgent : root.contentForeground
-                hoverColor: Color.urgent
+                foreground: root.calendarDeleteArmed ? Commons.Color.urgent : root.contentForeground
+                hoverColor: Commons.Color.urgent
                 fontFamily: root.contentFontFamily
                 focusable: true
                 enabled: !root.calendarCreating && !root.calendarMutating
@@ -2433,7 +2434,7 @@ Panel {
                 : strings.t("editor.description")
               color: root.contentForeground
               placeholderTextColor: Qt.darker(root.contentForeground, 1.6)
-              selectionColor: Style.selectionFillFor(root.contentForeground, Color.accent)
+              selectionColor: Style.selectionFillFor(root.contentForeground, Commons.Color.accent)
               selectedTextColor: root.contentForeground
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.bodySmall
@@ -2446,10 +2447,10 @@ Panel {
                 && !root.eventTitleOnlyEditing
               background: BorderSurface {
                 color: Style.controlFill(eventDescriptionField.activeFocus,
-                  eventDescriptionField.hovered, root.contentForeground, Color.accent)
+                  eventDescriptionField.hovered, root.contentForeground, Commons.Color.accent)
                 borderSpec: Border.controlSpec(eventDescriptionField.activeFocus ? "focus"
                   : (eventDescriptionField.hovered ? "hover-cursor" : "normal"),
-                  root.contentForeground, Color.accent)
+                  root.contentForeground, Commons.Color.accent)
                 radius: Style.cornerRadius
               }
               Keys.onEscapePressed: root.cancelEditingEvent()
@@ -2508,10 +2509,10 @@ Panel {
                   height: Math.max(Style.space(30), agendaEventRow.implicitHeight + Style.space(8))
                   radius: Style.cornerRadius
                   color: agendaEvent.isNextEvent
-                    ? Style.selectedFillFor(root.contentForeground, Color.accent)
+                    ? Style.selectedFillFor(root.contentForeground, Commons.Color.accent)
                     : "transparent"
                   border.width: agendaEvent.isNextEvent ? Style.spacing.hairline : 0
-                  border.color: Style.selectedBorderFor(root.contentForeground, Color.accent)
+                  border.color: Style.selectedBorderFor(root.contentForeground, Commons.Color.accent)
 
                   Row {
                     id: agendaEventRow
@@ -2553,7 +2554,7 @@ Panel {
                         elide: Text.ElideRight
                         text: String(modelData.title || strings.t("message.s10"))
                         color: agendaEvent.isNextEvent
-                          ? Style.selectedStateColor(root.contentForeground, Color.accent)
+                          ? Style.selectedStateColor(root.contentForeground, Commons.Color.accent)
                           : root.contentForeground
                         font.family: root.contentFontFamily
                         font.pixelSize: Style.font.body
@@ -2643,7 +2644,7 @@ Button {
               visible: root.calendarProgressVisible
               anchors.verticalCenter: parent.verticalCenter
               text: "󰄉"
-              color: Color.accent
+              color: Commons.Color.accent
               font.family: root.contentFontFamily
               font.pixelSize: Style.font.caption
               transformOrigin: Item.Center
@@ -2695,7 +2696,7 @@ Button {
         }
         width: root.settingsCardWidth
         height: settingsColumn.implicitHeight + contentTopInset + contentBottomInset
-        color: Color.popups.background
+        color: Commons.Color.popups.background
         borderSpec: panel.borderSpec
         padding: Style.spacing.popupPadding
         radius: Style.cornerRadius
@@ -2771,8 +2772,8 @@ Button {
               text: strings.t("settings.center")
               tooltipText: strings.t("detail.s43")
               foreground: root.contentForeground
-              background: Color.popups.background
-              accent: Color.accent
+              background: Commons.Color.popups.background
+              accent: Commons.Color.accent
               fontFamily: root.contentFontFamily
               fontSize: Style.font.caption
               onChosen: function(value) { root.setCalendarPanelPosition(value) }
@@ -2784,8 +2785,8 @@ Button {
               text: strings.t("settings.original")
               tooltipText: strings.t("detail.s44")
               foreground: root.contentForeground
-              background: Color.popups.background
-              accent: Color.accent
+              background: Commons.Color.popups.background
+              accent: Commons.Color.accent
               fontFamily: root.contentFontFamily
               fontSize: Style.font.caption
               onChosen: function(value) { root.setCalendarPanelPosition(value) }
@@ -2842,8 +2843,8 @@ Button {
               text: strings.t("settings.hosted")
               tooltipText: strings.t("detail.s45")
               foreground: root.contentForeground
-              background: Color.popups.background
-              accent: Color.accent
+              background: Commons.Color.popups.background
+              accent: Commons.Color.accent
               fontFamily: root.contentFontFamily
               fontSize: Style.font.caption
               enabled: !root.authStatusLoading
@@ -2856,8 +2857,8 @@ Button {
               text: strings.t("settings.direct")
               tooltipText: strings.t("detail.s46")
               foreground: root.contentForeground
-              background: Color.popups.background
-              accent: Color.accent
+              background: Commons.Color.popups.background
+              accent: Commons.Color.accent
               fontFamily: root.contentFontFamily
               fontSize: Style.font.caption
               enabled: !root.authStatusLoading
@@ -2899,8 +2900,8 @@ Button {
               text: "GOOGLE"
               tooltipText: strings.t("detail.s47")
               foreground: root.contentForeground
-              background: Color.popups.background
-              accent: Color.accent
+              background: Commons.Color.popups.background
+              accent: Commons.Color.accent
               fontFamily: root.contentFontFamily
               fontSize: Style.font.caption
               onChosen: function(value) { root.setCalendarColorMode(value) }
@@ -2912,8 +2913,8 @@ Button {
               text: strings.t("settings.theme")
               tooltipText: strings.t("detail.s48")
               foreground: root.contentForeground
-              background: Color.popups.background
-              accent: Color.accent
+              background: Commons.Color.popups.background
+              accent: Commons.Color.accent
               fontFamily: root.contentFontFamily
               fontSize: Style.font.caption
               onChosen: function(value) { root.setCalendarColorMode(value) }
@@ -2978,8 +2979,8 @@ Button {
             text: strings.t("settings.remove")
             tooltipText: strings.t("settings.removeTooltip")
             foreground: root.contentForeground
-            background: Color.popups.background
-            accent: Color.accent
+            background: Commons.Color.popups.background
+            accent: Commons.Color.accent
             fontFamily: root.contentFontFamily
             fontSize: Style.font.caption
             horizontalPadding: Style.space(6)
