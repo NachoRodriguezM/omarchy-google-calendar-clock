@@ -87,6 +87,9 @@ if [[ -n "${CALENDAR_CLOCK_ASSET_BASE_URL:-}" ]]; then
   RELEASE_BASE=${CALENDAR_CLOCK_ASSET_BASE_URL%/}
 else
   repository=${CALENDAR_CLOCK_RELEASE_REPOSITORY:-}
+  if [[ -z "$repository" ]]; then
+    repository=$(jq -r '.assetRepository // empty' "$RELEASE_MANIFEST")
+  fi
   if [[ -z "$repository" ]] && command -v git >/dev/null && git -C "$SCRIPT_DIR" remote get-url origin >/dev/null 2>&1; then
     origin=$(git -C "$SCRIPT_DIR" remote get-url origin)
     repository=${origin#https://github.com/}

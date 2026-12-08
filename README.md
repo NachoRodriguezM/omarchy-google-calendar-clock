@@ -35,7 +35,7 @@ explicit alarm or reminder marker.
 Add and enable the plugin with Omarchy:
 
 ```bash
-omarchy plugin add https://github.com/NachoRodriguezM/omarchy-google-calendar-clock --enable
+omarchy plugin add https://github.com/huguitozz/omarchy-google-calendar-clock --enable
 ```
 
 It initially behaves as a plain clock. Click it to open the calendar, then
@@ -100,6 +100,17 @@ local changes. The cache is stored at
 `~/.local/state/omarchy/calendar-cache.json` with owner-only permissions.
 
 ## Update
+
+If you installed the original repository using the old command, point your
+existing checkout at this fork and fast-forward it:
+
+```bash
+plugin_dir="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/plugins/omarchy-google-calendar-clock"
+git -C "$plugin_dir" remote set-url origin https://github.com/huguitozz/omarchy-google-calendar-clock.git
+git -C "$plugin_dir" pull --ff-only origin main
+```
+
+For regular updates:
 
 ```bash
 omarchy plugin update omarchy-google-calendar-clock
