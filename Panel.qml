@@ -2535,11 +2535,21 @@ Panel {
 
                     Text {
                       id: agendaTimeLabel
-                      width: Math.max(Style.space(58), implicitWidth)
+                      width: Math.min(agendaEventRow.width / 2,
+                        Math.max(Style.space(58), Math.ceil(agendaTimeMetrics.advanceWidth) + Style.space(4)))
+                      clip: true
+                      elide: Text.ElideRight
+                      textFormat: Text.PlainText
                       text: root.eventTimeLabel(modelData)
                       color: Qt.darker(root.contentForeground, 1.5)
                       font.family: root.contentFontFamily
                       font.pixelSize: Style.font.bodySmall
+                    }
+
+                    TextMetrics {
+                      id: agendaTimeMetrics
+                      font: agendaTimeLabel.font
+                      text: agendaTimeLabel.text
                     }
 
                     Item {
