@@ -2526,6 +2526,7 @@ Panel {
                     spacing: Style.space(7)
 
                     Rectangle {
+                      id: agendaCalendarIndicator
                       width: Style.spacing.hairline * 2
                       height: Math.max(Style.space(22), eventTitle.implicitHeight)
                       radius: width / 2
@@ -2533,7 +2534,8 @@ Panel {
                     }
 
                     Text {
-                      width: Style.space(58)
+                      id: agendaTimeLabel
+                      width: Math.max(Style.space(58), implicitWidth)
                       text: root.eventTimeLabel(modelData)
                       color: Qt.darker(root.contentForeground, 1.5)
                       font.family: root.contentFontFamily
@@ -2541,9 +2543,10 @@ Panel {
                     }
 
                     Item {
-                      width: parent.width - Style.space(65) - Style.spacing.hairline * 2 - Style.space(21)
-                        - (joinAgendaButton.visible ? joinAgendaButton.width + Style.space(7) : 0)
-                        - (modelData.calendar_read_only ? 0 : editAgendaButton.width)
+                      width: Math.max(0, agendaEventRow.width - agendaCalendarIndicator.width
+                        - agendaTimeLabel.width - 2 * agendaEventRow.spacing
+                        - (joinAgendaButton.visible ? joinAgendaButton.width + agendaEventRow.spacing : 0)
+                        - (editAgendaButton.visible ? editAgendaButton.width + agendaEventRow.spacing : 0))
                       height: Math.max(eventTitle.implicitHeight, Style.space(22))
 
                       Text {
@@ -2582,7 +2585,7 @@ Panel {
                       }
                     }
 
-Button {
+                    Button {
                       id: joinAgendaButton
                       visible: agendaEvent.meetingLinks.length > 0
                       text: strings.t("agenda.join")
@@ -2615,10 +2618,9 @@ Button {
 
                 Text {
                   visible: agendaEvent.descriptionExpanded
-                  // Indent to the title column: the row's 5px frame inset
-                  // plus indicator, gap, and time column.
-                  width: parent.width - Style.space(79)
-                  x: Style.space(79)
+                  width: parent.width - x
+                  x: agendaEventRow.x + agendaCalendarIndicator.width
+                    + agendaTimeLabel.width + 2 * agendaEventRow.spacing
                   wrapMode: Text.Wrap
                   text: String(modelData.description || "")
                   color: Qt.darker(root.contentForeground, 1.35)
