@@ -1467,6 +1467,7 @@ Panel {
               spacing: Style.space(22)
 
               Text {
+                id: heroIcon
                 // Baseline-aligned, not center-aligned: "July 26" carries a
                 // descender, so centering the two boxes leaves the icon
                 // sitting visibly low against the digits.
@@ -1485,6 +1486,11 @@ Panel {
               Text {
                 id: heroDate
                 anchors.verticalCenter: parent.verticalCenter
+                // Reserve matching space on both sides so the centered date
+                // never runs into the settings button in longer locales.
+                width: Math.min(implicitWidth, Math.max(0, calendarColumn.width
+                  - 2 * (heroSettingsButton.width + Style.space(12))
+                  - heroIcon.width - heroRow.spacing))
                 text: Model.capitalizeDateNames(root.today.toLocaleDateString(root.labelLocale, I18n.t("clock.dayMonthFormat")), root.labelLocale, root.today)
                 color: heroMouse.containsMouse
                   ? Style.hoverStateColor(root.contentForeground, Commons.Color.accent)
@@ -1492,6 +1498,9 @@ Panel {
                 font.family: root.contentFontFamily
                 font.pixelSize: 52
                 font.bold: true
+                fontSizeMode: Text.HorizontalFit
+                minimumPixelSize: 20
+                elide: Text.ElideRight
               }
             }
 
@@ -1514,6 +1523,7 @@ Panel {
             }
 
             PanelActionButton {
+              id: heroSettingsButton
               anchors.top: parent.top
               anchors.right: parent.right
               iconText: "󰒓"
